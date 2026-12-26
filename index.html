@@ -379,7 +379,7 @@
         }
         @media (min-width: 1024px) {
             .carousel-item {
-                width: 50%;
+                width: 33.3333%;
             }
         }
         .carousel-control {
@@ -548,7 +548,7 @@
     <!-- 首页轮播 -->
     <section id="home" class="section pt-24 pb-16 overflow-hidden" style="background-color: #ffffff;">
         <div class="container">
-            <div class="relative">
+            <div class="relative" style="overflow: hidden;">
                 <div id="carousel" class="carousel">
                     <!-- 轮播项 1：2026年新品 -->
                     <div class="carousel-item p-4">
@@ -575,6 +575,20 @@
                             </div>
                         </div>
                     </div>
+                    <!-- 轮播项 3：仿组织超声训练体模 -->
+                    <div class="carousel-item p-4">
+                        <div class="card">
+                            <div style="display: flex; gap: 0.75rem; padding: 0.75rem; background-color: #ffffff;">
+                                <img src="images/bladder_phantom_50.webp" alt="仿组织膀胱超声训练体模 50mL" class="card-img lazy-image" loading="lazy" style="flex: 1 1 0; width: 0; height: 20rem;">
+                                <img src="images/bladder_phantom_100.webp" alt="仿组织膀胱超声训练体模 100mL" class="card-img lazy-image" loading="lazy" style="flex: 1 1 0; width: 0; height: 20rem;">
+                            </div>
+                            <div class="card-content">
+                                <h3 class="card-title">仿组织超声训练体模</h3>
+                                <p class="card-text">仿人体组织声学特性，提供 50mL、100mL 两种容量规格，用于膀胱超声测容训练与设备校准。</p>
+                                <a href="#products" class="btn">了解更多</a>
+                            </div>
+                        </div>
+                    </div>
                 </div>
                 <!-- 轮播控制按钮 -->
                 <button id="prevBtn" class="carousel-control carousel-control-prev">
@@ -586,6 +600,7 @@
                 <!-- 轮播指示器 -->
                 <div class="carousel-indicators">
                     <button class="carousel-indicator active"></button>
+                    <button class="carousel-indicator"></button>
                     <button class="carousel-indicator"></button>
                 </div>
             </div>
@@ -669,7 +684,24 @@
                         <a href="#" class="btn">产品详情</a>
                     </div>
                 </div>
-
+                <!-- 仿组织膀胱超声训练体模 -->
+                <div class="card">
+                    <div style="display: flex; gap: 0.75rem; padding: 0.75rem; background-color: #ffffff;">
+                        <img src="images/bladder_phantom_50.webp" alt="仿组织膀胱超声训练体模 50mL" class="card-img lazy-image" loading="lazy" style="flex: 1 1 0; width: 0; height: 16rem;">
+                        <img src="images/bladder_phantom_100.webp" alt="仿组织膀胱超声训练体模 100mL" class="card-img lazy-image" loading="lazy" style="flex: 1 1 0; width: 0; height: 16rem;">
+                    </div>
+                    <div class="card-content">
+                        <h3 class="card-title">仿组织膀胱超声训练体模</h3>
+                        <p class="card-text">仿人体组织声学特性，为膀胱超声测容提供标准化训练与校准工具。</p>
+                        <ul class="card-features" style="list-style: none; padding: 0; margin: 0.5rem 0; color: var(--gray); font-size: 0.9rem; line-height: 1.8;">
+                            <li>✓ 仿组织材料，声速 1540 m/s，接近人体真实组织</li>
+                            <li>✓ 提供 50mL、100mL 两种容量规格</li>
+                            <li>✓ 适用于膀胱容量测量的操作训练与设备验证</li>
+                            <li>✓ 配备探头固定架，模拟真实扫描姿态</li>
+                        </ul>
+                        <a href="#" class="btn">产品详情</a>
+                    </div>
+                </div>
             </div>
         </div>
     </section>
@@ -716,6 +748,15 @@
                         <h3 class="card-title">医疗影像工作站</h3>
                         <p class="card-text">专业的医疗影像处理软件，支持多种格式，提供丰富的AI分析工具。</p>
                         <p style="display: inline-block; padding: 0.5rem 1rem; background-color: #EFF6FF; color: var(--primary); border-radius: 9999px; font-weight: 600;">即将亮相</p>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="loader"></div>
+                    <img src="images/cc800poct_concept.webp" alt="CC-800POCT 手持式家用眼轴测量仪" class="card-img lazy-image" loading="lazy">
+                    <div class="card-content">
+                        <h3 class="card-title">CC-800POCT 手持式家用眼轴测量仪</h3>
+                        <p class="card-text">单激光器相干光源，精度 385nm，手持式设计，可家用查眼轴，自动对准眼部黄斑区，云台式设计自动跟踪眼轴，小程序视光追踪。</p>
+                        <p style="display: inline-block; padding: 0.5rem 1rem; background-color: #EFF6FF; color: var(--primary); border-radius: 9999px; font-weight: 600;">概念 · 即将推出</p>
                     </div>
                 </div>
             </div>
@@ -960,109 +1001,139 @@
             }
         });
         
-        // 轮播功能
+        // 轮播功能（同屏多卡，逐张切换，首尾有界不循环）
         document.addEventListener('DOMContentLoaded', function() {
             const carousel = document.getElementById('carousel');
             const prevBtn = document.getElementById('prevBtn');
             const nextBtn = document.getElementById('nextBtn');
-            const slides = carousel.children;
+            const indicators = document.querySelectorAll('.carousel-indicator');
+            const originals = Array.prototype.slice.call(carousel.children);
+            const totalSlides = originals.length;
+            const maxStep = totalSlides - 1;   // 最后一个产品排到最前即到底
             let currentIndex = 0;
-            const totalSlides = slides.length;
             let isDragging = false;
             let startX = 0;
-            let currentTranslate = 0;
-            let prevTranslate = 0;
-            
-            function updateCarousel() {
-                const slideWidth = slides[0].offsetWidth;
-                carousel.style.transform = `translateX(-${currentIndex * slideWidth}px)`;
-                // 更新指示器
-                const indicators = document.querySelectorAll('.carousel-indicator');
-                indicators.forEach((indicator, index) => {
-                    if (index === currentIndex) {
-                        indicator.classList.add('active');
-                    } else {
-                        indicator.classList.remove('active');
-                    }
+            let dragOffset = 0;
+
+            // 追加一组卡片副本，逐张切换时右侧不会留白
+            originals.forEach(function(item) {
+                const clone = item.cloneNode(true);
+                clone.setAttribute('aria-hidden', 'true');
+                clone.querySelectorAll('.lazy-image').forEach(function(img) {
+                    img.classList.remove('lazy-image');
+                    img.classList.add('loaded');
+                });
+                // 克隆体里不需要骨架屏
+                clone.querySelectorAll('.loader').forEach(function(el) {
+                    el.remove();
+                });
+                carousel.appendChild(clone);
+            });
+
+            function slideWidth() {
+                return carousel.children[0].offsetWidth;
+            }
+
+            function applyTransform(offset, animate) {
+                carousel.style.transition = animate ? 'transform 0.5s ease-in-out' : 'none';
+                carousel.style.transform = 'translateX(-' + offset + 'px)';
+                if (!animate) {
+                    void carousel.offsetWidth;
+                }
+            }
+
+            function update() {
+                applyTransform(currentIndex * slideWidth(), true);
+                // 圆点固定显示，与产品数量一一对应
+                indicators.forEach(function(indicator, i) {
+                    indicator.style.display = '';
+                    indicator.classList.toggle('active', i === currentIndex);
                 });
             }
-            
+
+            function step(forward) {
+                const target = currentIndex + (forward ? 1 : -1);
+                // 到最后一个 / 第一个产品后不再滚动
+                if (target < 0 || target > maxStep) return;
+                currentIndex = target;
+                update();
+            }
+
             prevBtn.addEventListener('click', function() {
-                currentIndex = (currentIndex - 1 + totalSlides) % totalSlides;
-                updateCarousel();
-                prevTranslate = -currentIndex * slides[0].offsetWidth;
+                step(false);
             });
-            
+
             nextBtn.addEventListener('click', function() {
-                currentIndex = (currentIndex + 1) % totalSlides;
-                updateCarousel();
-                prevTranslate = -currentIndex * slides[0].offsetWidth;
+                step(true);
             });
-            
+
             // 点击指示器导航
-            const indicators = document.querySelectorAll('.carousel-indicator');
-            indicators.forEach((indicator, index) => {
+            indicators.forEach(function(indicator, i) {
                 indicator.addEventListener('click', function() {
-                    currentIndex = index;
-                    updateCarousel();
-                    prevTranslate = -currentIndex * slides[0].offsetWidth;
+                    const target = Math.min(Math.max(i, 0), maxStep);
+                    if (target === currentIndex) return;
+                    currentIndex = target;
+                    update();
                 });
             });
-            
+
             // 手势滑动功能
             carousel.addEventListener('mousedown', startDrag);
             carousel.addEventListener('touchstart', startDrag);
-            
+
             function startDrag(e) {
                 isDragging = true;
                 startX = e.type === 'touchstart' ? e.touches[0].clientX : e.clientX;
+                dragOffset = 0;
+                carousel.style.transition = 'none';
                 carousel.style.cursor = 'grabbing';
             }
-            
+
             carousel.addEventListener('mousemove', drag);
             carousel.addEventListener('touchmove', drag);
-            
+
             function drag(e) {
                 if (!isDragging) return;
                 const currentX = e.type === 'touchmove' ? e.touches[0].clientX : e.clientX;
-                const diffX = currentX - startX;
-                const slideWidth = slides[0].offsetWidth;
-                currentTranslate = prevTranslate + diffX;
-                carousel.style.transform = `translateX(${currentTranslate}px)`;
+                dragOffset = currentX - startX;
+                // 到头部不能向右拖，到尾部不能向左拖
+                if (currentIndex <= 0 && dragOffset > 0) {
+                    dragOffset = 0;
+                }
+                if (currentIndex >= maxStep && dragOffset < 0) {
+                    dragOffset = 0;
+                }
+                carousel.style.transform = 'translateX(' + (-currentIndex * slideWidth() + dragOffset) + 'px)';
             }
-            
+
             carousel.addEventListener('mouseup', endDrag);
             carousel.addEventListener('mouseleave', endDrag);
             carousel.addEventListener('touchend', endDrag);
-            
+
             function endDrag() {
+                if (!isDragging) return;
                 isDragging = false;
                 carousel.style.cursor = 'grab';
-                const slideWidth = slides[0].offsetWidth;
-                const diff = currentTranslate - prevTranslate;
-                
-                if (diff > 50) {
-                    // 向右滑动
-                    currentIndex = (currentIndex - 1 + totalSlides) % totalSlides;
-                } else if (diff < -50) {
-                    // 向左滑动
-                    currentIndex = (currentIndex + 1) % totalSlides;
+                const moved = dragOffset;
+                dragOffset = 0;
+                if (moved < -60) {
+                    step(true);
+                } else if (moved > 60) {
+                    step(false);
                 }
-                
-                updateCarousel();
-                prevTranslate = -currentIndex * slideWidth;
-                carousel.style.transform = `translateX(${prevTranslate}px)`;
+                update();
             }
-            
 
-            
             // 响应式调整
             window.addEventListener('resize', function() {
-                updateCarousel();
-                prevTranslate = -currentIndex * slides[0].offsetWidth;
+                currentIndex = Math.min(currentIndex, maxStep);
+                update();
             });
+
+            applyTransform(0, false);
+            update();
         });
-        
+
         // 移动端菜单切换功能
         document.addEventListener('DOMContentLoaded', function() {
             const navToggle = document.querySelector('.nav-toggle');

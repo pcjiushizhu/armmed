@@ -378,7 +378,7 @@
         }
         @media (min-width: 1024px) {
             .carousel-item {
-                width: 50%;
+                width: 33.3333%;
             }
         }
         .carousel-control {
@@ -547,7 +547,7 @@
     <!-- Home Carousel -->
     <section id="home" class="section pt-24 pb-16 overflow-hidden" style="background-color: #ffffff;">
         <div class="container">
-            <div class="relative">
+            <div class="relative" style="overflow: hidden;">
                 <div id="carousel" class="carousel">
                     <!-- Carousel Item 1: 2026 New Arrival -->
                     <div class="carousel-item p-4">
@@ -574,6 +574,20 @@
                             </div>
                         </div>
                     </div>
+                    <!-- Carousel Item 3: Tissue-Mimicking Training Phantom -->
+                    <div class="carousel-item p-4">
+                        <div class="card">
+                            <div style="display: flex; gap: 0.75rem; padding: 0.75rem; background-color: #ffffff;">
+                                <img src="images/bladder_phantom_50.webp" alt="Tissue-Mimicking Bladder Ultrasound Training Phantom 50 mL" class="card-img lazy-image" loading="lazy" style="flex: 1 1 0; width: 0; height: 20rem;">
+                                <img src="images/bladder_phantom_100.webp" alt="Tissue-Mimicking Bladder Ultrasound Training Phantom 100 mL" class="card-img lazy-image" loading="lazy" style="flex: 1 1 0; width: 0; height: 20rem;">
+                            </div>
+                            <div class="card-content">
+                                <h3 class="card-title">Tissue-Mimicking Ultrasound Training Phantom</h3>
+                                <p class="card-text">Tissue-mimicking acoustic properties, available in 50 mL and 100 mL configurations, for ultrasound bladder volume training and device calibration.</p>
+                                <a href="#products" class="btn">Learn More</a>
+                            </div>
+                        </div>
+                    </div>
                 </div>
                 <!-- Carousel Control Buttons -->
                 <button id="prevBtn" class="carousel-control carousel-control-prev">
@@ -585,6 +599,7 @@
                 <!-- Carousel Indicators -->
                 <div class="carousel-indicators">
                     <button class="carousel-indicator active"></button>
+                    <button class="carousel-indicator"></button>
                     <button class="carousel-indicator"></button>
                 </div>
             </div>
@@ -669,7 +684,24 @@
                         <a href="#" class="btn">Product Details</a>
                     </div>
                 </div>
-
+                <!-- Tissue-Mimicking Bladder Ultrasound Training Phantom -->
+                <div class="card">
+                    <div style="display: flex; gap: 0.75rem; padding: 0.75rem; background-color: #ffffff;">
+                        <img src="images/bladder_phantom_50.webp" alt="Tissue-Mimicking Bladder Ultrasound Training Phantom 50 mL" class="card-img lazy-image" loading="lazy" style="flex: 1 1 0; width: 0; height: 16rem;">
+                        <img src="images/bladder_phantom_100.webp" alt="Tissue-Mimicking Bladder Ultrasound Training Phantom 100 mL" class="card-img lazy-image" loading="lazy" style="flex: 1 1 0; width: 0; height: 16rem;">
+                    </div>
+                    <div class="card-content">
+                        <h3 class="card-title">Tissue-Mimicking Bladder Ultrasound Training Phantom</h3>
+                        <p class="card-text">Tissue-mimicking acoustic properties provide a standardized training and calibration tool for ultrasound bladder volume measurement.</p>
+                        <ul class="card-features" style="list-style: none; padding: 0; margin: 0.5rem 0; color: var(--gray); font-size: 0.9rem; line-height: 1.8;">
+                            <li>✓ Tissue-mimicking material, sound speed 1540 m/s, close to real human tissue</li>
+                            <li>✓ Available in 50 mL and 100 mL volume configurations</li>
+                            <li>✓ Ideal for bladder volume measurement training and device validation</li>
+                            <li>✓ Supplied with a probe holder to simulate real scanning postures</li>
+                        </ul>
+                        <a href="#" class="btn">Product Details</a>
+                    </div>
+                </div>
             </div>
         </div>
     </section>
@@ -716,6 +748,15 @@
                         <h3 class="card-title">Medical Imaging Workstation</h3>
                         <p class="card-text">Professional medical imaging processing software supporting multiple formats, with rich AI analysis tools.</p>
                         <p style="display: inline-block; padding: 0.5rem 1rem; background-color: #EFF6FF; color: var(--primary); border-radius: 9999px; font-weight: 600;">Coming Soon</p>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="loader"></div>
+                    <img src="images/cc800poct_concept.webp" alt="CC-800POCT Handheld Home Axial-Length Biometer" class="card-img lazy-image" loading="lazy">
+                    <div class="card-content">
+                        <h3 class="card-title">CC-800POCT Handheld Home Axial-Length Biometer</h3>
+                        <p class="card-text">Single-laser coherence light source with 385 nm resolution, handheld design for home axial-length measurement, automatic alignment to the macular area, gantry base that automatically tracks the eye axis, and vision tracking via mini program.</p>
+                        <p style="display: inline-block; padding: 0.5rem 1rem; background-color: #EFF6FF; color: var(--primary); border-radius: 9999px; font-weight: 600;">Concept · Coming Soon</p>
                     </div>
                 </div>
             </div>
@@ -960,109 +1001,139 @@
             }
         });
         
-        // Carousel functionality
+        // Carousel (multiple cards per view, one-step scrolling, bounded at both ends)
         document.addEventListener('DOMContentLoaded', function() {
             const carousel = document.getElementById('carousel');
             const prevBtn = document.getElementById('prevBtn');
             const nextBtn = document.getElementById('nextBtn');
-            const slides = carousel.children;
+            const indicators = document.querySelectorAll('.carousel-indicator');
+            const originals = Array.prototype.slice.call(carousel.children);
+            const totalSlides = originals.length;
+            const maxStep = totalSlides - 1;   // The last product reaching the leading position means the end
             let currentIndex = 0;
-            const totalSlides = slides.length;
             let isDragging = false;
             let startX = 0;
-            let currentTranslate = 0;
-            let prevTranslate = 0;
-            
-            function updateCarousel() {
-                const slideWidth = slides[0].offsetWidth;
-                carousel.style.transform = `translateX(-${currentIndex * slideWidth}px)`;
-                // Update indicators
-                const indicators = document.querySelectorAll('.carousel-indicator');
-                indicators.forEach((indicator, index) => {
-                    if (index === currentIndex) {
-                        indicator.classList.add('active');
-                    } else {
-                        indicator.classList.remove('active');
-                    }
+            let dragOffset = 0;
+
+            // Append a cloned set of cards so stepping never leaves a blank on the right
+            originals.forEach(function(item) {
+                const clone = item.cloneNode(true);
+                clone.setAttribute('aria-hidden', 'true');
+                clone.querySelectorAll('.lazy-image').forEach(function(img) {
+                    img.classList.remove('lazy-image');
+                    img.classList.add('loaded');
+                });
+                // Clones do not need the skeleton placeholder
+                clone.querySelectorAll('.loader').forEach(function(el) {
+                    el.remove();
+                });
+                carousel.appendChild(clone);
+            });
+
+            function slideWidth() {
+                return carousel.children[0].offsetWidth;
+            }
+
+            function applyTransform(offset, animate) {
+                carousel.style.transition = animate ? 'transform 0.5s ease-in-out' : 'none';
+                carousel.style.transform = 'translateX(-' + offset + 'px)';
+                if (!animate) {
+                    void carousel.offsetWidth;
+                }
+            }
+
+            function update() {
+                applyTransform(currentIndex * slideWidth(), true);
+                // Always show one dot per product
+                indicators.forEach(function(indicator, i) {
+                    indicator.style.display = '';
+                    indicator.classList.toggle('active', i === currentIndex);
                 });
             }
-            
+
+            function step(forward) {
+                const target = currentIndex + (forward ? 1 : -1);
+                // Stop scrolling once the last / first product is reached
+                if (target < 0 || target > maxStep) return;
+                currentIndex = target;
+                update();
+            }
+
             prevBtn.addEventListener('click', function() {
-                currentIndex = (currentIndex - 1 + totalSlides) % totalSlides;
-                updateCarousel();
-                prevTranslate = -currentIndex * slides[0].offsetWidth;
+                step(false);
             });
-            
+
             nextBtn.addEventListener('click', function() {
-                currentIndex = (currentIndex + 1) % totalSlides;
-                updateCarousel();
-                prevTranslate = -currentIndex * slides[0].offsetWidth;
+                step(true);
             });
-            
-            // Click indicator to navigate
-            const indicators = document.querySelectorAll('.carousel-indicator');
-            indicators.forEach((indicator, index) => {
+
+            // Indicator navigation
+            indicators.forEach(function(indicator, i) {
                 indicator.addEventListener('click', function() {
-                    currentIndex = index;
-                    updateCarousel();
-                    prevTranslate = -currentIndex * slides[0].offsetWidth;
+                    const target = Math.min(Math.max(i, 0), maxStep);
+                    if (target === currentIndex) return;
+                    currentIndex = target;
+                    update();
                 });
             });
-            
-            // Gesture swipe functionality
+
+            // Gesture swipe
             carousel.addEventListener('mousedown', startDrag);
             carousel.addEventListener('touchstart', startDrag);
-            
+
             function startDrag(e) {
                 isDragging = true;
                 startX = e.type === 'touchstart' ? e.touches[0].clientX : e.clientX;
+                dragOffset = 0;
+                carousel.style.transition = 'none';
                 carousel.style.cursor = 'grabbing';
             }
-            
+
             carousel.addEventListener('mousemove', drag);
             carousel.addEventListener('touchmove', drag);
-            
+
             function drag(e) {
                 if (!isDragging) return;
                 const currentX = e.type === 'touchmove' ? e.touches[0].clientX : e.clientX;
-                const diffX = currentX - startX;
-                const slideWidth = slides[0].offsetWidth;
-                currentTranslate = prevTranslate + diffX;
-                carousel.style.transform = `translateX(${currentTranslate}px)`;
+                dragOffset = currentX - startX;
+                // No dragging right at the head, no dragging left at the tail
+                if (currentIndex <= 0 && dragOffset > 0) {
+                    dragOffset = 0;
+                }
+                if (currentIndex >= maxStep && dragOffset < 0) {
+                    dragOffset = 0;
+                }
+                carousel.style.transform = 'translateX(' + (-currentIndex * slideWidth() + dragOffset) + 'px)';
             }
-            
+
             carousel.addEventListener('mouseup', endDrag);
             carousel.addEventListener('mouseleave', endDrag);
             carousel.addEventListener('touchend', endDrag);
-            
+
             function endDrag() {
+                if (!isDragging) return;
                 isDragging = false;
                 carousel.style.cursor = 'grab';
-                const slideWidth = slides[0].offsetWidth;
-                const diff = currentTranslate - prevTranslate;
-                
-                if (diff > 50) {
-                    // Swipe right
-                    currentIndex = (currentIndex - 1 + totalSlides) % totalSlides;
-                } else if (diff < -50) {
-                    // Swipe left
-                    currentIndex = (currentIndex + 1) % totalSlides;
+                const moved = dragOffset;
+                dragOffset = 0;
+                if (moved < -60) {
+                    step(true);
+                } else if (moved > 60) {
+                    step(false);
                 }
-                
-                updateCarousel();
-                prevTranslate = -currentIndex * slideWidth;
-                carousel.style.transform = `translateX(${prevTranslate}px)`;
+                update();
             }
-            
 
-            
             // Responsive adjustment
             window.addEventListener('resize', function() {
-                updateCarousel();
-                prevTranslate = -currentIndex * slides[0].offsetWidth;
+                currentIndex = Math.min(currentIndex, maxStep);
+                update();
             });
+
+            applyTransform(0, false);
+            update();
         });
-        
+
         // Mobile menu toggle
         document.addEventListener('DOMContentLoaded', function() {
             const navToggle = document.querySelector('.nav-toggle');
