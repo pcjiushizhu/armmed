@@ -133,6 +133,12 @@
         .btn:hover {
             background-color: var(--secondary);
         }
+        .card-actions {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 0.5rem;
+        }
         .card {
             background-color: white;
             border-radius: 0.75rem;
@@ -495,28 +501,29 @@
             }
         }
     </style>
-    <!-- Deferred loading of Tailwind and Font Awesome -->
-    <script src="https://cdn.tailwindcss.com" defer></script>
-    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet" defer>
+    <!-- Tailwind must execute before the config below, so no defer here -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
     <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        primary: '#1E40AF',
-                        secondary: '#3B82F6',
-                        accent: '#60A5FA',
-                        dark: '#1E293B',
-                        light: '#F8FAFC'
-                    },
-                    fontFamily: {
-                        sans: ['Inter', 'system-ui', 'sans-serif'],
-                    },
+        if (window.tailwind) {
+            tailwind.config = {
+                theme: {
+                    extend: {
+                        colors: {
+                            primary: '#1E40AF',
+                            secondary: '#3B82F6',
+                            accent: '#60A5FA',
+                            dark: '#1E293B',
+                            light: '#F8FAFC'
+                        },
+                        fontFamily: {
+                            sans: ['Inter', 'system-ui', 'sans-serif'],
+                        },
+                    }
                 }
-            }
+            };
         }
     </script>
-    <title>GreatWallMed</title>
 </head>
 <body>
     <!-- Navigation -->
@@ -535,6 +542,7 @@
                 <a href="#certifications" class="nav-link">Certifications</a>
                 <a href="#investment-relationship" class="nav-link">Investment Relationship</a>
                 <a href="#partners" class="nav-link">Partners</a>
+                <a href="#anthem" class="nav-link" data-anthem-open>Culture</a>
                 <a href="#contact" class="nav-link">Contact Us</a>
                 <a href="index.html" class="nav-link" style="border: 1px solid var(--primary); padding: 0.25rem 0.75rem; border-radius: 0.25rem; color: var(--primary); font-size: 0.875rem;">中文</a>
             </div>
@@ -558,7 +566,10 @@
                             <div class="card-content">
                                 <h3 class="card-title">CC-6000P_PRO Bladder Ultrasound Scanner</h3>
                                 <p class="card-text">All-new for 2026, this handheld portable scanner integrates ultrasound imaging, intelligent volume measurement, and report printing in a fast, accurate, easy-to-use device.</p>
-                                <a href="flyer_6000p_pro.html" class="btn">Learn More</a>
+                                <div class="card-actions">
+                                    <a href="flyer_6000p_pro.html" class="btn">Learn More</a>
+                                    <button type="button" class="btn btn-buy" data-buy data-name="CC-6000P_PRO Bladder Ultrasound Scanner" data-price="22999">Buy Now ¥22,999</button>
+                                </div>
                             </div>
                         </div>
                     </div>
@@ -570,7 +581,10 @@
                             <div class="card-content">
                                 <h3 class="card-title">CC-6000P Handheld Bladder Ultrasound Scanner</h3>
                                 <p class="card-text">High-precision ultrasound imaging system with automatic probe positioning, suitable for various clinical ultrasound diagnostics.</p>
-                                <a href="#products" class="btn">Learn More</a>
+                                <div class="card-actions">
+                                    <a href="#products" class="btn">Learn More</a>
+                                    <button type="button" class="btn btn-buy" data-buy data-name="CC-6000P Handheld Bladder Ultrasound Scanner" data-price="14999">Buy Now ¥14,999</button>
+                                </div>
                             </div>
                         </div>
                     </div>
@@ -584,7 +598,10 @@
                             <div class="card-content">
                                 <h3 class="card-title">Tissue-Mimicking Ultrasound Training Phantom</h3>
                                 <p class="card-text">Tissue-mimicking acoustic properties, available in 50 mL and 100 mL configurations, for ultrasound bladder volume training and device calibration.</p>
-                                <a href="#products" class="btn">Learn More</a>
+                                <div class="card-actions">
+                                    <a href="#products" class="btn">Learn More</a>
+                                    <button type="button" class="btn btn-buy" data-buy data-name="Tissue-Mimicking Ultrasound Training Phantom" data-price="199">Buy Now ¥199</button>
+                                </div>
                             </div>
                         </div>
                     </div>
@@ -662,6 +679,7 @@
                             <li>✓ DICOM standard interface support</li>
                         </ul>
                         <a href="flyer_6000p_pro.html" class="btn">Product Details</a>
+                        <button type="button" class="btn btn-buy" data-buy data-name="CC6000P_PRO Bladder Ultrasound Scanner" data-price="22999" style="margin-left: 0.5rem;">Buy Now ¥22,999</button>
                     </div>
                 </div>
                 <!-- CC-6000P -->
@@ -682,6 +700,7 @@
                             <li>✓ Battery-free, portable design, powered by mobile phone, safe and reliable, scan anywhere, anytime</li>
                         </ul>
                         <a href="#" class="btn">Product Details</a>
+                        <button type="button" class="btn btn-buy" data-buy data-name="CC-6000P Handheld Bladder Ultrasound Scanner" data-price="14999" style="margin-left: 0.5rem;">Buy Now ¥14,999</button>
                     </div>
                 </div>
                 <!-- Tissue-Mimicking Bladder Ultrasound Training Phantom -->
@@ -700,6 +719,7 @@
                             <li>✓ Supplied with a probe holder to simulate real scanning postures</li>
                         </ul>
                         <a href="#" class="btn">Product Details</a>
+                        <button type="button" class="btn btn-buy" data-buy data-name="Tissue-Mimicking Ultrasound Training Phantom" data-price="199" style="margin-left: 0.5rem;">Buy Now ¥199</button>
                     </div>
                 </div>
             </div>
@@ -716,11 +736,20 @@
             <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
                 <div class="card">
                     <div class="loader"></div>
+                    <img src="images/cc800poct_concept.webp" alt="CC-800POCT Handheld Home Axial-Length Biometer" class="card-img lazy-image" loading="lazy">
+                    <div class="card-content">
+                        <h3 class="card-title">CC-800POCT Handheld Home Axial-Length Biometer</h3>
+                        <p class="card-text">Single-laser coherence light source with 385 nm resolution, handheld design for home axial-length measurement, automatic alignment to the macular area, gantry base that automatically tracks the eye axis, and vision tracking via mini program.</p>
+                        <p style="display: inline-block; padding: 0.5rem 1rem; background-color: #EFF6FF; color: var(--primary); border-radius: 9999px; font-weight: 600;">Concept Prototype · Coming Soon</p>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="loader"></div>
                     <img src="ABSCAN.webp" alt="Intelligent A/B-Scan Ultrasound Diagnostic System Prototype" class="card-img lazy-image" loading="lazy">
                     <div class="card-content">
                         <h3 class="card-title">Intelligent A/B-Scan Ultrasound Diagnostic System</h3>
                         <p class="card-text">Product prototype integrating A-scan measurement with B-scan ultrasound imaging.</p>
-                        <p style="display: inline-block; padding: 0.5rem 1rem; background-color: #EFF6FF; color: var(--primary); border-radius: 9999px; font-weight: 600;">Prototype · Coming Soon</p>
+                        <p style="display: inline-block; padding: 0.5rem 1rem; background-color: #EFF6FF; color: var(--primary); border-radius: 9999px; font-weight: 600;">Concept Prototype · Coming Soon</p>
                     </div>
                 </div>
                 <div class="card">
@@ -748,15 +777,6 @@
                         <h3 class="card-title">Medical Imaging Workstation</h3>
                         <p class="card-text">Professional medical imaging processing software supporting multiple formats, with rich AI analysis tools.</p>
                         <p style="display: inline-block; padding: 0.5rem 1rem; background-color: #EFF6FF; color: var(--primary); border-radius: 9999px; font-weight: 600;">Coming Soon</p>
-                    </div>
-                </div>
-                <div class="card">
-                    <div class="loader"></div>
-                    <img src="images/cc800poct_concept.webp" alt="CC-800POCT Handheld Home Axial-Length Biometer" class="card-img lazy-image" loading="lazy">
-                    <div class="card-content">
-                        <h3 class="card-title">CC-800POCT Handheld Home Axial-Length Biometer</h3>
-                        <p class="card-text">Single-laser coherence light source with 385 nm resolution, handheld design for home axial-length measurement, automatic alignment to the macular area, gantry base that automatically tracks the eye axis, and vision tracking via mini program.</p>
-                        <p style="display: inline-block; padding: 0.5rem 1rem; background-color: #EFF6FF; color: var(--primary); border-radius: 9999px; font-weight: 600;">Concept · Coming Soon</p>
                     </div>
                 </div>
             </div>
@@ -823,6 +843,19 @@
         </div>
     </section>
 
+    <!-- Corporate Culture -->
+    <section id="anthem" class="section" style="background: linear-gradient(160deg, #06101f 0%, #0b2440 55%, #06101f 100%);">
+        <div class="container">
+            <div class="max-w-3xl mx-auto text-center">
+                <h2 class="h2" style="color: #ffffff;">Corporate Culture</h2>
+                <p style="color: #c3d6ea; line-height: 1.9; margin-bottom: 1.75rem;">
+                    “Above the Great Wall” — the Wall as our backbone, Shanhaijing as our scroll. Step into an immersive scroll where the Kun turns into Peng, the eastern sea rolls on; the Yangtze and the Great Wall, the Wall winding across the mountains, “how we delight in the thousand li of snow on Minshan”, the northern land in all its glory.
+                </p>
+                <button type="button" class="anthem-open" data-anthem-open>Enter the Journey</button>
+            </div>
+        </div>
+    </section>
+
     <!-- Contact Us -->
     <section id="contact" class="section bg-gray-50">
         <div class="container">
@@ -845,14 +878,14 @@
                             <i class="fa fa-phone" style="color: var(--primary); font-size: 1.5rem; margin-top: 0.25rem; margin-right: 1rem;"></i>
                             <div>
                                 <h4 style="font-weight: 500;">Phone</h4>
-                                <p class="text-gray-600">13999321092</p>
+                                <p class="text-gray-600">18322134439</p>
                             </div>
                         </div>
                         <div class="flex items-start">
                             <i class="fa fa-envelope" style="color: var(--primary); font-size: 1.5rem; margin-top: 0.25rem; margin-right: 1rem;"></i>
                             <div>
                                 <h4 style="font-weight: 500;">Email</h4>
-                                <p class="text-gray-600"><a href="mailto:13999321092@163.com" style="color: var(--primary); text-decoration: none; transition: color 0.3s ease;">13999321092@163.com</a></p>
+                                <p class="text-gray-600"><a href="mailto:574645820@qq.com" style="color: var(--primary); text-decoration: none; transition: color 0.3s ease;">574645820@qq.com</a></p>
                             </div>
                         </div>
                         <div class="flex items-start">
@@ -885,6 +918,24 @@
                     </div>
                     <p class="mt-4 text-gray-600">Scan to add our WeChat for more product information</p>
                 </div>
+            </div>
+            <!-- Message board -->
+            <div class="card p-8 mt-8 guestbook" data-guestbook>
+                <h3 class="h3">Message Board</h3>
+                <p class="p" style="margin-bottom: 1rem;">Leave your requirements, questions or suggestions. Messages are displayed publicly below and we will follow up as soon as possible.</p>
+                <form data-guestbook-form novalidate>
+                    <div class="guestbook-row">
+                        <input class="guestbook-field" type="text" name="name" maxlength="20" placeholder="Your name (required)" autocomplete="name">
+                        <input class="guestbook-field" type="text" name="contact" maxlength="40" placeholder="Contact (optional, not shown on page)" autocomplete="email">
+                    </div>
+                    <textarea class="guestbook-field" name="message" maxlength="300" rows="4" placeholder="Your message (5-300 characters)"></textarea>
+                    <input class="guestbook-hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+                    <div class="guestbook-actions">
+                        <button type="submit" class="btn">Post Message</button>
+                        <span class="guestbook-status" data-guestbook-status></span>
+                    </div>
+                </form>
+                <div class="guestbook-list" data-guestbook-list></div>
             </div>
         </div>
     </section>
@@ -943,11 +994,11 @@
                         </li>
                         <li class="flex items-center">
                             <i class="fa fa-phone" style="margin-right: 0.5rem; color: var(--accent);"></i>
-                            <span class="text-gray-400">13999321092</span>
+                            <span class="text-gray-400">18322134439</span>
                         </li>
                         <li class="flex items-center">
                             <i class="fa fa-envelope" style="margin-right: 0.5rem; color: var(--accent);"></i>
-                            <a href="mailto:13999321092@163.com" style="color: #94a3b8; text-decoration: none; transition: color 0.3s ease;">13999321092@163.com</a>
+                            <a href="mailto:574645820@qq.com" style="color: #94a3b8; text-decoration: none; transition: color 0.3s ease;">574645820@qq.com</a>
                         </li>
                         <li class="flex items-center">
                             <i class="fa fa-globe" style="margin-right: 0.5rem; color: var(--accent);"></i>
@@ -967,6 +1018,10 @@
     </footer>
 
     <script src="js/visit-counter.js" defer></script>
+    <script src="js/purchase.js" defer></script>
+    <script src="js/guestbook.js" defer></script>
+    <script src="js/corporate-anthem.js" defer></script>
+    <script src="js/back-to-top.js" defer></script>
 
     <!-- JavaScript -->
     <script>

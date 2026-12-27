@@ -1,6 +1,5 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
-<html>
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -133,6 +132,12 @@
         }
         .btn:hover {
             background-color: var(--secondary);
+        }
+        .card-actions {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 0.5rem;
         }
         .card {
             background-color: white;
@@ -496,28 +501,29 @@
             }
         }
     </style>
-    <!-- 延迟加载Tailwind和Font Awesome -->
-    <script src="https://cdn.tailwindcss.com" defer></script>
-    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet" defer>
+    <!-- Tailwind 需在下方 config 之前执行，不能加 defer -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
     <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        primary: '#1E40AF',
-                        secondary: '#3B82F6',
-                        accent: '#60A5FA',
-                        dark: '#1E293B',
-                        light: '#F8FAFC'
-                    },
-                    fontFamily: {
-                        sans: ['Inter', 'system-ui', 'sans-serif'],
-                    },
+        if (window.tailwind) {
+            tailwind.config = {
+                theme: {
+                    extend: {
+                        colors: {
+                            primary: '#1E40AF',
+                            secondary: '#3B82F6',
+                            accent: '#60A5FA',
+                            dark: '#1E293B',
+                            light: '#F8FAFC'
+                        },
+                        fontFamily: {
+                            sans: ['Inter', 'system-ui', 'sans-serif'],
+                        },
+                    }
                 }
-            }
+            };
         }
     </script>
-    <title>长城医学</title>
 </head>
 <body>
     <!-- 导航栏 -->
@@ -536,6 +542,7 @@
                 <a href="#certifications" class="nav-link">荣誉证书</a>
                 <a href="#investment-relationship" class="nav-link">投资关系</a>
                 <a href="#partners" class="nav-link">合作伙伴</a>
+                <a href="#anthem" class="nav-link" data-anthem-open>企业文化</a>
                 <a href="#contact" class="nav-link">联系我们</a>
                 <a href="index_en.html" class="nav-link" style="border: 1px solid var(--primary); padding: 0.25rem 0.75rem; border-radius: 0.25rem; color: var(--primary); font-size: 0.875rem;">EN</a>
             </div>
@@ -559,7 +566,10 @@
                             <div class="card-content">
                                 <h3 class="card-title">CC-6000P_PRO 膀胱超声扫描仪</h3>
                                 <p class="card-text">2026年全新产品，手持便携式设计，集超声成像、智能测容与报告打印于一体，快速、准确、易用。</p>
-                                <a href="flyer_6000p_pro.html" class="btn">了解更多</a>
+                                <div class="card-actions">
+                                    <a href="flyer_6000p_pro.html" class="btn">了解更多</a>
+                                    <button type="button" class="btn btn-buy" data-buy data-name="CC-6000P_PRO 膀胱超声扫描仪" data-price="22999">立即购买 ¥22,999</button>
+                                </div>
                             </div>
                         </div>
                     </div>
@@ -571,7 +581,10 @@
                             <div class="card-content">
                                 <h3 class="card-title">CC-6000Pro 膀胱超声扫描仪</h3>
                                 <p class="card-text">高精度超声成像系统，全自动定位超声探头，适用于多种超声诊断临床场景。</p>
-                                <a href="#products" class="btn">了解更多</a>
+                                <div class="card-actions">
+                                    <a href="#products" class="btn">了解更多</a>
+                                    <button type="button" class="btn btn-buy" data-buy data-name="CC-6000Pro 膀胱超声扫描仪" data-price="14999">立即购买 ¥14,999</button>
+                                </div>
                             </div>
                         </div>
                     </div>
@@ -585,7 +598,10 @@
                             <div class="card-content">
                                 <h3 class="card-title">仿组织超声训练体模</h3>
                                 <p class="card-text">仿人体组织声学特性，提供 50mL、100mL 两种容量规格，用于膀胱超声测容训练与设备校准。</p>
-                                <a href="#products" class="btn">了解更多</a>
+                                <div class="card-actions">
+                                    <a href="#products" class="btn">了解更多</a>
+                                    <button type="button" class="btn btn-buy" data-buy data-name="仿组织超声训练体模" data-price="199">立即购买 ¥199</button>
+                                </div>
                             </div>
                         </div>
                     </div>
@@ -663,6 +679,7 @@
                             <li>✓ 支持 DICOM 标准接口</li>
                         </ul>
                         <a href="flyer_6000p_pro.html" class="btn">产品详情</a>
+                        <button type="button" class="btn btn-buy" data-buy data-name="CC-6000P_PRO 膀胱超声扫描仪" data-price="22999" style="margin-left: 0.5rem;">立即购买 ¥22,999</button>
                     </div>
                 </div>
                 <!-- CC-6000Pro -->
@@ -682,6 +699,7 @@
                             <li>✓ 无电池，便携式设计，手机供电，安全可靠，随时随地扫描</li>
                         </ul>
                         <a href="#" class="btn">产品详情</a>
+                        <button type="button" class="btn btn-buy" data-buy data-name="CC-6000Pro 膀胱超声扫描仪" data-price="14999" style="margin-left: 0.5rem;">立即购买 ¥14,999</button>
                     </div>
                 </div>
                 <!-- 仿组织膀胱超声训练体模 -->
@@ -700,6 +718,7 @@
                             <li>✓ 配备探头固定架，模拟真实扫描姿态</li>
                         </ul>
                         <a href="#" class="btn">产品详情</a>
+                        <button type="button" class="btn btn-buy" data-buy data-name="仿组织超声训练体模" data-price="199" style="margin-left: 0.5rem;">立即购买 ¥199</button>
                     </div>
                 </div>
             </div>
@@ -716,11 +735,20 @@
             <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
                 <div class="card">
                     <div class="loader"></div>
+                    <img src="images/cc800poct_concept.webp" alt="CC-800POCT 手持式家用眼轴测量仪" class="card-img lazy-image" loading="lazy">
+                    <div class="card-content">
+                        <h3 class="card-title">CC-800POCT 手持式家用眼轴测量仪</h3>
+                        <p class="card-text">单激光器相干光源，精度 385nm，手持式设计，可家用查眼轴，自动对准眼部黄斑区，云台式设计自动跟踪眼轴，小程序视光追踪。</p>
+                        <p style="display: inline-block; padding: 0.5rem 1rem; background-color: #EFF6FF; color: var(--primary); border-radius: 9999px; font-weight: 600;">概念样机 · 即将推出</p>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="loader"></div>
                     <img src="ABSCAN.webp" alt="智能A/B超诊断系统样机" class="card-img lazy-image" loading="lazy">
                     <div class="card-content">
                         <h3 class="card-title">智能A/B超诊断系统</h3>
                         <p class="card-text">智能A/B超诊断系统样机，集成A超测量与B超成像显示。</p>
-                        <p style="display: inline-block; padding: 0.5rem 1rem; background-color: #EFF6FF; color: var(--primary); border-radius: 9999px; font-weight: 600;">样机 · 即将亮相</p>
+                        <p style="display: inline-block; padding: 0.5rem 1rem; background-color: #EFF6FF; color: var(--primary); border-radius: 9999px; font-weight: 600;">概念样机 · 即将亮相</p>
                     </div>
                 </div>
                 <div class="card">
@@ -748,15 +776,6 @@
                         <h3 class="card-title">医疗影像工作站</h3>
                         <p class="card-text">专业的医疗影像处理软件，支持多种格式，提供丰富的AI分析工具。</p>
                         <p style="display: inline-block; padding: 0.5rem 1rem; background-color: #EFF6FF; color: var(--primary); border-radius: 9999px; font-weight: 600;">即将亮相</p>
-                    </div>
-                </div>
-                <div class="card">
-                    <div class="loader"></div>
-                    <img src="images/cc800poct_concept.webp" alt="CC-800POCT 手持式家用眼轴测量仪" class="card-img lazy-image" loading="lazy">
-                    <div class="card-content">
-                        <h3 class="card-title">CC-800POCT 手持式家用眼轴测量仪</h3>
-                        <p class="card-text">单激光器相干光源，精度 385nm，手持式设计，可家用查眼轴，自动对准眼部黄斑区，云台式设计自动跟踪眼轴，小程序视光追踪。</p>
-                        <p style="display: inline-block; padding: 0.5rem 1rem; background-color: #EFF6FF; color: var(--primary); border-radius: 9999px; font-weight: 600;">概念 · 即将推出</p>
                     </div>
                 </div>
             </div>
@@ -823,6 +842,19 @@
         </div>
     </section>
 
+    <!-- 企业文化 -->
+    <section id="anthem" class="section" style="background: linear-gradient(160deg, #06101f 0%, #0b2440 55%, #06101f 100%);">
+        <div class="container">
+            <div class="max-w-3xl mx-auto text-center">
+                <h2 class="h2" style="color: #ffffff;">企业文化</h2>
+                <p style="color: #c3d6ea; line-height: 1.9; margin-bottom: 1.75rem;">
+                    《长城之上》——以长城为骨、以山海为卷。点击进入沉浸画卷：鲲化为鹏、沧海横流，长江长城，长城蜿蜒于群山之上，更喜岷山千里雪，北国风光。
+                </p>
+                <button type="button" class="anthem-open" data-anthem-open>开启沉浸之旅</button>
+            </div>
+        </div>
+    </section>
+
     <!-- 联系我们 -->
     <section id="contact" class="section bg-gray-50">
         <div class="container">
@@ -845,14 +877,14 @@
                             <i class="fa fa-phone" style="color: var(--primary); font-size: 1.5rem; margin-top: 0.25rem; margin-right: 1rem;"></i>
                             <div>
                                 <h4 style="font-weight: 500;">联系电话</h4>
-                                <p class="text-gray-600">13999321092</p>
+                                <p class="text-gray-600">18322134439</p>
                             </div>
                         </div>
                         <div class="flex items-start">
                             <i class="fa fa-envelope" style="color: var(--primary); font-size: 1.5rem; margin-top: 0.25rem; margin-right: 1rem;"></i>
                             <div>
                                 <h4 style="font-weight: 500;">电子邮箱</h4>
-                                <p class="text-gray-600"><a href="mailto:13999321092@163.com" style="color: var(--primary); text-decoration: none; transition: color 0.3s ease;">13999321092@163.com</a></p>
+                                <p class="text-gray-600"><a href="mailto:574645820@qq.com" style="color: var(--primary); text-decoration: none; transition: color 0.3s ease;">574645820@qq.com</a></p>
                             </div>
                         </div>
                         <div class="flex items-start">
@@ -885,6 +917,24 @@
                     </div>
                     <p class="mt-4 text-gray-600">扫码添加我们的微信，获取更多产品信息</p>
                 </div>
+            </div>
+            <!-- 留言板 -->
+            <div class="card p-8 mt-8 guestbook" data-guestbook>
+                <h3 class="h3">留言板</h3>
+                <p class="p" style="margin-bottom: 1rem;">留下您的需求、问题或建议，留言会公开展示在下方，我们会尽快跟进回复。</p>
+                <form data-guestbook-form novalidate>
+                    <div class="guestbook-row">
+                        <input class="guestbook-field" type="text" name="name" maxlength="20" placeholder="您的称呼（必填）" autocomplete="name">
+                        <input class="guestbook-field" type="text" name="contact" maxlength="40" placeholder="联系方式（选填，不在页面展示）" autocomplete="email">
+                    </div>
+                    <textarea class="guestbook-field" name="message" maxlength="300" rows="4" placeholder="请输入留言内容（至少 5 个字，最多 300 字）"></textarea>
+                    <input class="guestbook-hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+                    <div class="guestbook-actions">
+                        <button type="submit" class="btn">发布留言</button>
+                        <span class="guestbook-status" data-guestbook-status></span>
+                    </div>
+                </form>
+                <div class="guestbook-list" data-guestbook-list></div>
             </div>
         </div>
     </section>
@@ -943,11 +993,11 @@
                         </li>
                         <li class="flex items-center">
                             <i class="fa fa-phone" style="margin-right: 0.5rem; color: var(--accent);"></i>
-                            <span class="text-gray-400">13999321092</span>
+                            <span class="text-gray-400">18322134439</span>
                         </li>
                         <li class="flex items-center">
                             <i class="fa fa-envelope" style="margin-right: 0.5rem; color: var(--accent);"></i>
-                            <a href="mailto:13999321092@163.com" style="color: #94a3b8; text-decoration: none; transition: color 0.3s ease;">13999321092@163.com</a>
+                            <a href="mailto:574645820@qq.com" style="color: #94a3b8; text-decoration: none; transition: color 0.3s ease;">574645820@qq.com</a>
                         </li>
                         <li class="flex items-center">
                             <i class="fa fa-globe" style="margin-right: 0.5rem; color: var(--accent);"></i>
@@ -967,6 +1017,10 @@
     </footer>
 
     <script src="js/visit-counter.js" defer></script>
+    <script src="js/purchase.js" defer></script>
+    <script src="js/guestbook.js" defer></script>
+    <script src="js/corporate-anthem.js" defer></script>
+    <script src="js/back-to-top.js" defer></script>
 
     <!-- JavaScript -->
     <script>
